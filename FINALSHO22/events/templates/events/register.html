@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Portal</title>
+
+    <style>
+        body {
+            font-family: Verdana, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .register-container {
+            background: white;
+            width: 450px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #222;
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            margin-bottom: 18px;
+        }
+
+        .input-box label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .error-message {
+            color: crimson;
+            font-size: 13px;
+            margin-top: 5px;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #2563eb;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <h2>
+            Registration</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% for item in form %}
+
+            <div class="input-box">
+
+                {{ item.label_tag }}
+
+                {{ item }}
+
+                {% if item.errors %}
+                    <ul class="error-message">
+
+                        {% for message in item.errors %}
+                            <li>{{ message }}</li>
+                        {% endfor %}
+
+                    </ul>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+            <button type="submit" class="submit-btn">
+                Submit Registration
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
